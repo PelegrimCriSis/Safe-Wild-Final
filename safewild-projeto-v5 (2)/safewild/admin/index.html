@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>SafeWild · Admin</title>
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/layout.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/sections.css">
+</head>
+<body class="admin">
+<header class="adm-top"><div class="container container--wide adm-top__in"><a class="logo" href="../">Safe<span>Wild</span></a><span class="adm-tag">Admin</span><a class="btn btn--ghost" href="../">Ver o site</a></div></header>
+<main class="container adm">
+  <h1>Painel de administração</h1>
+  <p class="note">Qualquer pessoa pode abrir esta tela, mas só quem tem o token do repositório consegue publicar para todos. Enquanto não publicar, as mudanças ficam como rascunho apenas neste navegador (e já aparecem no site aqui).</p>
+  <p id="adm-msg" class="imp-msg" role="status"></p>
+  <div class="adm-bar"><button class="btn btn--ghost" type="button" data-act="undo">Desfazer</button><button class="btn btn--ghost" type="button" data-act="discard">Descartar rascunho (voltar ao publicado)</button></div>
+  <section id="adm-summary"></section>
+  <section><h2>Fontes de dados</h2><div id="adm-sources"></div></section>
+  <section><h2>Espécies</h2><div id="adm-species"></div></section>
+  <section><h2>Municípios</h2><div id="adm-municipalities"></div></section>
+  <section><h2>Locais registrados</h2><div id="adm-places"></div></section>
+  <section><h2>Registros</h2><label class="adm-filter">Filtrar por fonte <select id="adm-rec-src"></select></label><div id="adm-records"></div></section>
+  <section><h2>Informações do projeto</h2>
+    <form id="adm-meta" class="adm-form">
+      <label>Data de atualização da base<input id="am-updated" type="date"></label>
+      <label>Situação da base<select id="am-status"><option value="empty">Vazia</option><option value="partial">Parcial</option><option value="ready">Completa</option></select></label>
+      <label>Autores (separe por vírgula)<input id="am-authors" type="text"></label>
+      <label>Curso<input id="am-course" type="text"></label>
+      <label>Instituição<input id="am-inst" type="text"></label>
+      <label>Orientação<input id="am-advisor" type="text"></label>
+      <button class="btn btn--primary" type="submit">Salvar informações</button>
+    </form></section>
+  <section><h2>Publicar para todos os visitantes</h2>
+    <p class="note">Grava os 5 arquivos de dados (incluindo places.json) no seu repositório do GitHub. O token precisa de permissão de escrita em "Contents" apenas neste repositório. O site publicado pode levar cerca de 1 minuto para atualizar.</p>
+    <div class="adm-form">
+      <label>Dono (usuário ou organização)<input id="ap-owner" type="text"></label><label>Repositório<input id="ap-repo" type="text"></label>
+      <label>Branch<input id="ap-branch" type="text" value="main"></label><label>Pasta dos dados<input id="ap-prefix" type="text" value="data/"></label>
+      <label>Token do GitHub<input id="ap-token" type="password" autocomplete="off"></label>
+      <label class="imp-check"><input id="ap-remember" type="checkbox"> Lembrar o token neste navegador (não recomendado em computador compartilhado)</label>
+      <div class="hero__actions"><button class="btn btn--primary" type="button" data-act="publish">Publicar no site</button><button class="btn btn--ghost" type="button" data-act="download">Baixar os arquivos</button></div>
+    </div></section>
+</main>
+<script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

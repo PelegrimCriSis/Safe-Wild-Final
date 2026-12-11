@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeWild · Existe risco de fauna silvestre perto de você?</title>
+<meta name="description" content="Digite um endereço e veja o nível de atenção para fauna silvestre na região, com painel de dados de Mato Grosso do Sul.">
+<meta name="theme-color" content="#060C20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var d=document.documentElement;if(!d.dataset.ready){d.classList.remove('js');var b=document.getElementById('boot-error');if(b)b.hidden=false}},2500)</script>
+</head>
+<body class="app">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<p class="boot-error" id="boot-error" hidden role="alert">Os scripts não carregaram. Abra o site por um servidor local (veja o README) ou pelo GitHub Pages.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<header class="site-header" id="header">
+  <div class="container container--wide site-header__inner">
+    <a class="logo" href="#verificar" aria-label="SafeWild, início">Safe<span>Wild</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <nav class="site-nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#verificar">Verificar risco</a></li>
+        <li><a href="#painel">Painel</a></li>
+        <li><a href="#especies">Animais</a></li>
+        <li><a href="#avancado">Mais ferramentas</a></li>
+        <li><a href="#contexto">Entenda</a></li>
+        <li><a href="#metodologia">Como funciona</a></li>
+        <li><a href="#fontes">Fontes</a></li>
+        <li><a class="nav-cta" href="#painel" data-open-import>Importar dados</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="check" id="verificar" aria-labelledby="check-t">
+    <div class="container container--wide">
+      <div class="check__top">
+        <h1 id="check-t">Tem risco de fauna silvestre perto da sua casa?</h1>
+        <p class="lede">Digite um endereço. O SafeWild procura matas e rodovias por perto, a fauna registrada na região e os alertas do seu banco de dados, mesmo os de outras cidades e estados, e mostra um nível de atenção.</p>
+      </div>
+      <form class="risk-form" id="risk-form" novalidate>
+        <div class="risk-form__row">
+          <label class="sr-only" for="risk-q">Endereço</label>
+          <input class="search" id="risk-q" type="search" autocomplete="street-address" placeholder="Rua, número e cidade. Ex.: Rua das Palmeiras 100, Nova Andradina">
+          <label class="sr-only" for="risk-r">Raio da busca</label>
+          <select class="search" id="risk-r"><option value="5">Raio de 5 km</option><option value="10" selected>Raio de 10 km</option><option value="20">Raio de 20 km</option></select>
+          <button class="btn btn--primary" type="submit" id="risk-go">Verificar risco</button>
+        </div>
+        <div class="risk-form__aux"><button class="linkbtn" type="button" id="risk-geo">Usar minha localização</button><span>O endereço é enviado ao OpenStreetMap para achar o ponto no mapa. O SafeWild não guarda nada.</span></div>
+      </form>
+      <p class="risk-msg" id="risk-msg" role="status" aria-live="polite"></p>
+      <div id="risk-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="painel" aria-labelledby="painel-t">
+    <div class="container container--wide">
+      <div class="section-head">
+        <h2 id="painel-t">Painel de dados</h2>
+        <p>Os números e gráficos vêm do banco que você importa. Depois de verificar um endereço, o painel também mostra a fauna daquela região.</p>
+      </div>
+      <div class="city-filter" id="city-filter" hidden>
+        <label for="city-q">Ver uma cidade</label>
+        <div class="imp-row"><input class="search" id="city-q" type="search" list="city-list" placeholder="Digite uma cidade, ex.: Nova Andradina" autocomplete="off"><datalist id="city-list"></datalist><button class="btn btn--ghost" type="button" id="city-clear">Ver todas</button></div>
+        <p id="city-msg" class="imp-msg" role="status"></p>
+        <div class="chips" id="city-chips"></div>
+      </div>
+      <div class="dash-wrap" id="dash"></div>
+      <p class="note" id="panorama-status" hidden></p>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="especies" aria-labelledby="especies-t">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Catálogo de espécies</p>
+        <h2 id="especies-t">A fauna da região, espécie por espécie</h2>
+        <p>Veja quais animais vivem na região, o que comem, onde moram e se estão ameaçados.</p>
+      </div>
+      <div class="catalog reveal">
+        <div class="catalog__tools" id="cat-tools" hidden>
+          <label class="sr-only" for="cat-search">Buscar espécie por nome popular ou científico</label>
+          <input id="cat-search" class="search" type="search" placeholder="Buscar por nome popular ou científico" autocomplete="off">
+          <div class="chips" id="cat-groups" role="group" aria-label="Filtrar por grupo taxonômico"></div>
+          <div class="chips" id="cat-status" role="group" aria-label="Filtrar por status de conservação" hidden></div>
+          <p class="cat-count" id="cat-count" aria-live="polite"></p>
+        </div>
+        <div id="cat-state"></div>
+        <ul class="species-grid" id="cat-grid"></ul>
+      </div>
+      <dialog class="species-dialog" id="cat-dialog" aria-labelledby="dlg-title"></dialog>
+    </div>
+  </section>
+
+  <section class="section" id="avancado" aria-labelledby="adv-t">
+    <div class="container">
+      <div class="section-head"><h2 id="adv-t">Mais ferramentas</h2><p>Comparação de cidades pelo GBIF e busca de áreas naturais ao redor de uma cidade.</p></div>
+      <details class="adv"><summary>Abrir ferramentas de comparação e de locais próximos</summary><div class="adv__in">
+      <div class="bio" id="biodiversidade">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dados de API · GBIF</p>
+          <h3>Ocorrências de fauna por cidade</h3>
+          <p class="note">Mostra a fauna <strong>observada ou coletada</strong> segundo o GBIF dentro do contorno oficial (IBGE) do município escolhido e de cidades vizinhas. Ocorrências nas vizinhas ajudam a entender a fauna da região, mas não são registros da cidade principal. Não são registros de atropelamento e não entram nos indicadores acima.</p>
+        </div>
+        <div class="bio__controls reveal">
+          <input class="search" id="bio-q" type="search" list="bio-city-list" placeholder="Cidade principal, ex.: Nova Andradina" aria-label="Cidade principal (Mato Grosso do Sul)">
+          <datalist id="bio-city-list"></datalist>
+          <button class="btn btn--primary" type="button" id="bio-go">Buscar no GBIF</button>
+        </div>
+        <div class="bio__neighbors reveal">
+          <p class="cat-count">Cidades vizinhas para comparar (clique para ligar ou desligar):</p>
+          <div class="chips" id="bio-neighbors"></div>
+          <div class="bio__controls"><input class="search" id="bio-add" type="search" list="bio-city-list" placeholder="Adicionar outra cidade de MS" aria-label="Adicionar cidade vizinha"><button class="btn btn--ghost" type="button" id="bio-add-go">Adicionar</button></div>
+        </div>
+        <p id="bio-msg" class="imp-msg" role="status"></p>
+        <div class="bio__cities" id="bio-cities"></div>
+        <div class="dash-wrap" id="viz-bio" hidden></div>
+        <div class="ph-grid ph-grid--2" id="bio-figs"><figure class="figure reveal" data-chart="bio-species" data-fig="B1" data-title="Ocorrências por espécie (GBIF)"><div class="figure__body"></div><figcaption></figcaption></figure><figure class="figure reveal" data-chart="bio-class" data-fig="B2" data-title="Ocorrências por grupo (GBIF)"><div class="figure__body"></div><figcaption></figcaption></figure><figure class="figure reveal" data-chart="bio-year" data-fig="B3" data-title="Ocorrências por ano (GBIF)"><div class="figure__body"></div><figcaption></figcaption></figure></div>
+      </div>
+      <div class="bio places" id="locais">
+        <div class="section-head reveal">
+          <p class="eyebrow">Locais próximos · OpenStreetMap + GBIF</p>
+          <h3>Áreas naturais perto de uma cidade e a fauna e flora registradas nelas</h3>
+          <p class="note">"Ponto de atenção" significa apenas que há uma rodovia de grande porte a até 500 m de uma área natural, segundo o OpenStreetMap. Isso <strong>não mede atropelamentos</strong>; confirme com registros documentados. Fauna e flora são ocorrências do GBIF.</p>
+        </div>
+        <div class="bio__controls reveal">
+          <input class="search" id="pl-city" type="search" value="Nova Andradina, Mato Grosso do Sul" aria-label="Cidade">
+          <select class="search" id="pl-radius" aria-label="Raio de busca" style="flex:0 0 auto;width:auto"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option></select>
+          <button class="btn btn--primary" type="button" id="pl-go">Buscar locais</button>
+        </div>
+        <p id="pl-msg" class="imp-msg" role="status"></p>
+        <div class="place-grid" id="pl-results"></div>
+        <div id="pl-registered"></div>
+      </div>
+      </div></details>
+    </div>
+  </section>
+
+  <div id="contexto">
+  <section class="section section--sand" id="problema" aria-labelledby="problema-t">
+    <div class="container">
+      <div class="grid problem">
+        <div class="problem__lead reveal">
+          <div class="section-head">
+            <p class="eyebrow">O problema</p>
+            <h2 id="problema-t">Estradas também são barreiras ecológicas</h2>
+            <p>Rodovias dividem ambientes naturais e podem obrigar animais silvestres a atravessar o asfalto para buscar alimento, abrigo e parceiros. Este projeto parte dos registros documentados para entender o que eles mostram e o que não mostram.</p>
+          </div>
+        </div>
+        <ul class="problem__items">
+          <li class="reveal"><h3>Fragmentação de habitats</h3><p>Quando uma estrada separa áreas de vegetação, as populações de fauna ficam divididas e os deslocamentos naturais passam a exigir travessias.</p></li>
+          <li class="reveal"><h3>Risco para animais silvestres</h3><p>A travessia de vias expõe os animais ao tráfego de veículos, principalmente em trechos próximos a ambientes naturais.</p></li>
+          <li class="reveal"><h3>Impactos na biodiversidade</h3><p>Os atropelamentos podem afetar a conservação das espécies, em especial daquelas com status de ameaça. Cada espécie será contextualizada com fontes de conservação.</p></li>
+          <li class="reveal"><h3>O que os registros permitem afirmar</h3><p>Uma espécie com mais registros não é, necessariamente, a que mais morre. Os resultados serão sempre apresentados como a quantidade de atropelamentos registrados na base e no recorte analisados.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section section--sage" id="conscientizacao" aria-labelledby="consc-t">
+    <div class="container">
+      <div class="grid problem">
+        <div class="problem__lead reveal">
+          <div class="section-head">
+            <p class="eyebrow">Na estrada</p>
+            <h2 id="consc-t">Conscientização: o que muda na forma de dirigir e de preservar</h2>
+            <p>Orientações gerais de direção segura e de conservação. Não substituem a sinalização local nem a orientação dos órgãos de trânsito e ambientais.</p>
+          </div>
+        </div>
+        <ul class="problem__items">
+          <li class="reveal"><h3>Impactos dos atropelamentos</h3><p>Para os animais, a colisão pode causar ferimentos e morte. Para as populações, a perda repetida de indivíduos pode ser relevante, principalmente em espécies ameaçadas ou pouco abundantes. Para as pessoas, a colisão com animais de maior porte pode causar acidentes e danos. A dimensão desses efeitos em Nova Andradina só poderá ser discutida com base nos registros documentados.</p></li>
+          <li class="reveal"><h3>Recomendações para motoristas</h3>
+            <ul class="tips"><li>Reduza a velocidade perto de vegetação, rios e áreas onde há presença de fauna.</li><li>Redobre a atenção ao amanhecer, ao entardecer e à noite, quando muitas espécies estão ativas.</li><li>Respeite a sinalização de fauna e mantenha distância segura do veículo à frente.</li><li>Não alimente animais silvestres à beira da estrada.</li><li>Se houver colisão, pare em local seguro e avise o responsável pela via ou o órgão ambiental local.</li></ul></li>
+          <li class="reveal"><h3>Corredores ecológicos</h3><p>São faixas de vegetação ou ambientes naturais que mantêm a ligação entre áreas separadas, permitindo o deslocamento da fauna. Quando uma estrada corta essa ligação, o risco de travessia sobre a pista aumenta. Preservar e restaurar esses trechos, e planejar estradas considerando-os, está entre as medidas discutidas na ecologia de estradas. A efetividade depende do local e do projeto.</p></li>
+          <li class="reveal"><h3>Preservação da fauna</h3><p>A conservação passa por manter o habitat nativo, respeitar as áreas protegidas e não retirar animais silvestres da natureza. Divulgar dados confiáveis ajuda a orientar escolhas, e é por isso que este site separa registros documentados de estimativas.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="section section--paper" id="metodologia" aria-labelledby="metodo-t">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Metodologia</p>
+        <h2 id="metodo-t">Como os dados serão coletados e organizados</h2>
+        <p class="note">Esta é uma proposta em desenvolvimento. Nenhuma coleta ou análise de registros foi concluída até o momento.</p>
+      </div>
+      <div class="ph-grid ph-grid--3">
+        <div class="ph-block reveal"><h3>Origem dos dados</h3><p>Proposta: usar uma base de registros documentados de atropelamento mantida por instituição de pesquisa, como o Sistema Urubu do CBEE, caso o acesso seja autorizado. Informações sobre as espécies virão de fontes de conservação e biodiversidade, listadas em Fontes.</p></div>
+        <div class="ph-block reveal"><h3>Critérios de inclusão</h3><p>Proposta: entram registros de atropelamento de fauna silvestre com espécie identificada, data (ao menos o ano), município de Mato Grosso do Sul e fonte rastreável. Os critérios finais serão confirmados antes da inclusão dos dados.</p></div>
+        <div class="ph-block reveal"><h3>Organização e tratamento</h3><p>Os dados ficam em arquivos JSON. Ao carregar, o site descarta registros com data inconsistente ou com espécie, município ou fonte inexistentes, e informa o descarte. Totais e gráficos são calculados a partir dos registros, nunca digitados.</p></div>
+        <div class="ph-block reveal"><h3>Nível de confiabilidade</h3><p>Cada registro terá uma classificação (alta, média ou baixa). Os critérios dessa classificação ainda serão definidos e publicados aqui.</p></div>
+        <div class="ph-block reveal"><h3>Registro não é estimativa</h3><p>Só registros documentados entram nos gráficos. Estimativas de mortalidade, se um dia forem apresentadas, ficarão separadas e identificadas, com método e fonte.</p></div>
+        <div class="ph-block reveal"><h3>Biodiversidade não é atropelamento</h3><p>Observações de GBIF e iNaturalist servem para conhecer a fauna da região. Elas só contariam como atropelamento se o próprio registro documentasse o evento.</p></div>
+      </div>
+      <div class="limits reveal"><h3>Limitações do estudo</h3>
+        <ul class="tips"><li>Os registros refletem onde, quando e por quem houve monitoramento ou notificação, e não a mortalidade total.</li><li>Carcaças podem ser removidas ou passar despercebidas, e a identificação da espécie pode ser incerta.</li><li>O recorte geográfico e temporal depende do que a base disponibiliza.</li><li>A maior quantidade de registros de uma espécie não prova que ela seja a mais afetada.</li><li>Os registros não permitem, por si, avaliar o efeito sobre as populações.</li></ul></div>
+      <p class="note reveal" id="base-update" style="margin-top:var(--s7)">Data de atualização da base: ainda não definida.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="fontes" aria-labelledby="fontes-t">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Fontes</p>
+        <h2 id="fontes-t">De onde vêm os dados e as informações</h2>
+        <p>Cada fonte indica para que serve no projeto e se já foi utilizada. Nenhuma publicação é listada sem conferência.</p>
+      </div>
+      <div id="sources-list"><div class="empty"><span>Carregando fontes…</span></div></div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="logo" href="#inicio">Safe<span>Wild</span></a><p style="margin-top:var(--s4)">Visualização de dados e divulgação científica sobre a mortalidade da fauna silvestre por atropelamentos em Mato Grosso do Sul, com foco inicial em Nova Andradina.</p></div>
+      <div><h2>Navegação</h2><ul><li><a href="#problema">O problema</a></li><li><a href="#panorama">Panorama</a></li><li><a href="#dados">Gráficos</a></li><li><a href="#especies">Espécies</a></li><li><a href="#conscientizacao">Na estrada</a></li></ul></div>
+      <div><h2>Transparência</h2><ul><li><a href="#metodologia">Metodologia e limitações</a></li><li><a href="#fontes">Fontes</a></li><li><a href="#panorama" data-open-import>Importar dados</a></li></ul></div>
+      <div><h2>Projeto</h2><ul><li>Projeto Integrador 3</li></ul><ul id="footer-credits" hidden></ul></div>
+    </div>
+    <p class="footer-bottom">SafeWild · conteúdo informativo, sem valor normativo · fotografias exibidas com crédito e licença · nenhum dado é exibido sem fonte documentada</p>
+  </div>
+</footer>
+
+<div class="draft-banner" id="draft-banner" hidden role="status"><span>Você está vendo um rascunho do admin (salvo só neste navegador).</span><a class="btn btn--ghost" href="admin/">Abrir admin</a><button class="btn btn--ghost" type="button" id="draft-discard">Descartar rascunho</button></div>
+<div class="import-banner" id="import-banner" hidden role="status"><span id="import-banner-text"></span><button class="btn btn--ghost" type="button" id="import-download">Baixar JSON</button><button class="btn btn--ghost" type="button" id="import-clear">Remover</button></div>
+<dialog class="import-dialog" id="import-dialog" aria-labelledby="imp-title">
+  <div class="import-dialog__inner">
+    <button class="species-dialog__close" type="button" data-imp-close aria-label="Fechar">×</button>
+    <h3 id="imp-title">Importar dados</h3>
+    <p class="note">Escolha o arquivo, a URL da API ou cole o JSON. Você não precisa dizer o que cada campo é: o site deduz data, espécie, cidade e coordenadas pelo nome e pelo conteúdo das colunas, mesmo quando a lista vem dentro de chaves como "data" ou "dat". Os dados ficam só neste navegador.</p>
+    <div class="imp-grid">
+      <label>Tipo de dado<select id="imp-mode"><option value="records">Alertas e ocorrências de fauna (banco do projeto)</option><option value="species">Espécies (catálogo)</option><option value="full">Formato SafeWild (species, records, municipalities, sources)</option></select></label>
+      <label>Nome da fonte<input id="imp-source" type="text" placeholder="Ex.: nome da base ou instituição"></label>
+    </div>
+    <label>URL da API (GET, retorna JSON)<span class="imp-row"><input id="imp-url" type="url" placeholder="https://..."><button class="btn btn--ghost" type="button" id="imp-fetch">Buscar</button></span></label>
+    <label>Ou arquivo (PDF, Word, Excel, PowerPoint, OpenOffice, RTF, HTML, EPUB, TXT, CSV, JSON ou ZIP)<input id="imp-file" type="file" accept=".json,.geojson,.csv,.zip,.pdf,.docx,.docm,.dotx,.xlsx,.xlsm,.pptx,.ppsx,.odt,.ods,.odp,.rtf,.html,.htm,.xhtml,.epub,.txt,.md,.xml,.doc,.xls,.ppt"></label>
+    <label id="imp-zip-row" hidden>Arquivo dentro do ZIP<select id="imp-zip"></select></label>
+    <label>Ou cole JSON, CSV ou um texto qualquer<textarea id="imp-text" rows="4"></textarea></label>
+    <button class="btn btn--ghost" type="button" id="imp-read">Ler texto colado</button>
+    <label>Data padrão para textos sem data (opcional)<input id="imp-defdate" type="date"></label>
+    <p id="imp-summary" class="imp-auto" aria-live="polite"></p><p id="imp-auto" class="imp-auto" aria-live="polite"></p><div id="imp-map"></div><p id="imp-prev" class="cat-count"></p><div id="imp-cities"></div><div id="imp-sample"></div><ul id="imp-todo" class="tips"></ul>
+    <label>Confiabilidade atribuída<select id="imp-conf"><option value="alta">alta</option><option value="media" selected>média</option><option value="baixa">baixa</option></select></label>
+    <label class="imp-check" id="imp-confirm-row"><input id="imp-confirm" type="checkbox"> Confirmo que cada linha é uma ocorrência real (alerta, avistamento de risco ou atropelamento) e não apenas a presença da espécie.</label>
+    <label class="imp-check"><input id="imp-keep" type="checkbox"> Manter neste navegador (localStorage)</label>
+    <p id="imp-msg" class="imp-msg" role="status"></p>
+    <div class="hero__actions"><button class="btn btn--primary" type="button" id="imp-apply" disabled>Aplicar no site</button><button class="btn btn--ghost" type="button" data-imp-close>Cancelar</button></div>
+  </div>
+</dialog>
+<button class="to-top" type="button" aria-label="Voltar ao topo"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+<script src="assets/vendor/chart.umd.js" defer></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
